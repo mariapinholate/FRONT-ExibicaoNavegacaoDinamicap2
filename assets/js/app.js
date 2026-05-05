@@ -7,8 +7,8 @@ const dados = {
       conteudo: "Uma investigação sombria revela segredos escondidos e acontecimentos inexplicáveis que desafiam a lógica.",
       data: " 4 de Abril de 2026",
       mes: "Abril",
-       genero: "Suspense",
-       Classificacao: "16+",
+      genero: "Suspense",
+      Classificacao: "16+",
       duracao: "1h 48min",
       imagem_principal: "assets/img/misterio-sombrio1.jpg",
       destaque: true,
@@ -60,7 +60,7 @@ const dados = {
       descricao: "Uma jornada emocionante cheia de reviravoltas.",
       conteudo: "Um grupo planeja o assalto perfeito, mas imprevistos colocam tudo em risco.",
       data: "2 de Junho de 2026",
-       mes: "Junho",
+      mes: "Junho",
       genero: "Ação",
       Classificacao: "14+",
       duracao: "1h 55min",
@@ -87,9 +87,9 @@ const dados = {
       descricao: "Uma história intrigante com momentos surpreendentes.",
       conteudo: "Uma expedição submarina descobre algo assustador nas profundezas do oceano.",
       data: "7 de Julho de 2026",
-       mes: "Julho",
-       genero: "Terror",
-       Classificacao: "18+",
+      mes: "Julho",
+      genero: "Terror",
+      Classificacao: "18+",
       duracao: "1h 42min",
       imagem_principal: "assets/img/medo1.jpg",
       destaque: false,
@@ -114,7 +114,7 @@ const dados = {
       descricao: "Uma trama intensa que desafia a mente.",
       conteudo: "Um celular misterioso revela segredos perigosos e muda a vida de quem o encontra.",
       data: "19 de Agosto de 2026",
-       mes: "Agosto",
+      mes: "Agosto",
       genero: "Drama ",
       Classificacao: "14+",
       duracao: "1h 50min",
@@ -141,9 +141,9 @@ const dados = {
       descricao: "Um filme cheio de ação, mistério e emoção.",
       conteudo: "Em um mundo onde qualquer som pode ser fatal, sobreviver exige silêncio absoluto.",
       data: "2 de Setembro de 2026",
-       mes: "Setembro",
-       genero: "Ação",
-       Classificacao: "16+",
+      mes: "Setembro",
+      genero: "Ação",
+      Classificacao: "16+",
       duracao: "2h 10min",
       imagem_principal: "assets/img/s1.jpg",
       destaque: true,
@@ -178,7 +178,7 @@ if (lista) {
           <h5>${filme.nome}</h5>
           <p>${filme.descricao}</p>
           <p>📅 ${filme.mes}</p>
-          <a href="detalhes.html?id=${filme.id}" class="btn btn-danger">
+          <a href="detalhe.html?id=${filme.id}" class="btn btn-danger">
             Ver mais
           </a>
         </div>
@@ -247,16 +247,16 @@ if (carouselInner) {
     const item = document.createElement("div")
     item.className = `carousel-item ${index === 0 ? "active" : ""}`
     if (indicators) {
-  const btn = document.createElement("button")
-  btn.type = "button"
-  btn.setAttribute("data-bs-target", "#carouselDestaques")
-  btn.setAttribute("data-bs-slide-to", index)
-  if (index === 0) btn.classList.add("active")
-  indicators.appendChild(btn)
-}
+      const btn = document.createElement("button")
+      btn.type = "button"
+      btn.setAttribute("data-bs-target", "#carouselDestaques")
+      btn.setAttribute("data-bs-slide-to", index)
+      if (index === 0) btn.classList.add("active")
+      indicators.appendChild(btn)
+    }
 
-   item.innerHTML = `
-  <a href="detalhes.html?id=${filme.id}" class="text-decoration-none text-white">
+    item.innerHTML = `
+  <a href="detalhe.html?id=${filme.id}" class="text-decoration-none text-white">
     <div class="position-relative">
       <img src="${filme.imagem_principal}" class="d-block w-100 rounded">
 

@@ -8,7 +8,7 @@ const dados = {
       data: " 4 de Abril de 2026",
       mes: "Abril",
       genero: "Suspense",
-      Classificacao: "16+",
+      classificacao: "16+",
       duracao: "1h 48min",
       imagem_principal: "assets/img/misterio-sombrio1.jpg",
       destaque: true,
@@ -35,7 +35,7 @@ const dados = {
       data: "20 de Maio de 2026",
       mes: "Maio",
       genero: "Ficção Científica",
-      Classificacao: "14+",
+      classificacao: "14+",
       duracao: "2h 05min",
       imagem_principal: "assets/img/computador1.jpg",
       destaque: false,
@@ -62,7 +62,7 @@ const dados = {
       data: "2 de Junho de 2026",
       mes: "Junho",
       genero: "Ação",
-      Classificacao: "14+",
+      classificacao: "14+",
       duracao: "1h 55min",
       imagem_principal: "assets/img/roubo1.jpg",
       destaque: true,
@@ -89,7 +89,7 @@ const dados = {
       data: "7 de Julho de 2026",
       mes: "Julho",
       genero: "Terror",
-      Classificacao: "18+",
+      classificacao: "18+",
       duracao: "1h 42min",
       imagem_principal: "assets/img/medo1.jpg",
       destaque: false,
@@ -116,7 +116,7 @@ const dados = {
       data: "19 de Agosto de 2026",
       mes: "Agosto",
       genero: "Drama ",
-      Classificacao: "14+",
+      classificacao: "14+",
       duracao: "1h 50min",
       imagem_principal: "assets/img/celular1.jpg",
       destaque: false,
@@ -143,7 +143,7 @@ const dados = {
       data: "2 de Setembro de 2026",
       mes: "Setembro",
       genero: "Ação",
-      Classificacao: "16+",
+      classificacao: "16+",
       duracao: "2h 10min",
       imagem_principal: "assets/img/s1.jpg",
       destaque: true,
@@ -178,7 +178,7 @@ if (lista) {
           <h5>${filme.nome}</h5>
           <p>${filme.descricao}</p>
           <p>📅 ${filme.mes}</p>
-          <a href="detalhe.html?id=${filme.id}" class="btn btn-danger">
+          <a href="detalhes.html?id=${filme.id}" class="btn btn-danger">
             Ver mais
           </a>
         </div>
@@ -196,6 +196,7 @@ const id = params.get("id")
 
 if (id) {
   const filme = dados.filmes.find(f => f.id == id)
+    if (filme) {
 
   const container = document.getElementById("detalhes-container")
 
@@ -210,7 +211,7 @@ if (id) {
         <p><strong>Data de Lançamento:</strong> ${filme.data}</p>
         <p><strong>Gênero:</strong> ${filme.genero}</p>
          <p><strong>Duração:</strong> ${filme.duracao}</p>
-          <p><strong>Classificação indicativa:</strong> ${filme.Classificacao}</p>
+          <p><strong>Classificação indicativa:</strong> ${filme.classificacao}</p>
         <p>${filme.descricao}</p>
         <p>${filme.conteudo}</p>
       </div>
@@ -236,6 +237,8 @@ if (id) {
     fotosContainer.appendChild(col)
   })
 }
+}
+
 const carouselInner = document.getElementById("carousel-inner")
 
 if (carouselInner) {
@@ -256,7 +259,7 @@ if (carouselInner) {
     }
 
     item.innerHTML = `
-  <a href="detalhe.html?id=${filme.id}" class="text-decoration-none text-white">
+  <a href="detalhes.html?id=${filme.id}" class="text-decoration-none text-white">
     <div class="position-relative">
       <img src="${filme.imagem_principal}" class="d-block w-100 rounded">
 
